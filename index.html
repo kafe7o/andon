@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="bg"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Андон: програма и дневник</title>
+<meta name="robots" content="noindex,nofollow"><meta name="description" content="Програма и дневник за баскетболен център.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#1f45c9"><meta name="apple-mobile-web-app-title" content="Дневник">
+<style>@font-face{font-family:"Sofia Sans";src:url(sans.woff2) format("woff2");font-weight:1 1000;font-display:swap}@font-face{font-family:"Sofia Sans Extra Condensed";src:url(cond.woff2) format("woff2");font-weight:1 1000;font-display:swap}</style>
+<style>
+/* KIND: product (daily tool). REFERENCE: nike/DESIGN.md: near-monochrome chrome, black pills, huge condensed type. DIALS: density medium, motion low, color low + one court blue. TYPE: Sofia Sans (Bulgarian letterforms). */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111214);--ink:light-dark(#111,#f3f3f1);--mute:light-dark(#5c5c60,#a9a9ae);--soft:light-dark(#f2f2f0,#1d1f22);--line:light-dark(#d9d9d6,#34363a);--blue:#1f45c9;--link:light-dark(#1f45c9,#9db3ff);--ok:light-dark(#0b6b3a,#6fd39c);--warn:light-dark(#8a5200,#f0b95a);--bad:light-dark(#b01515,#ff9189)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Sofia Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3,.big{font-family:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1;margin:0;text-wrap:balance}
+h2{font-size:34px;margin:0 0 12px}h3{font-size:25px}p{margin:0 0 10px;max-width:66ch}a{color:var(--link)}
+button{font:inherit;color:inherit}input,select,textarea{font:inherit;color:var(--ink)}
+button{cursor:pointer;min-height:44px;border:0;border-radius:99px;background:var(--soft);padding:8px 16px;font-weight:600}
+button.p{background:var(--ink);color:var(--bg)}button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+input,select,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 10px;font-size:17px}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+label{display:block;font-size:15px;color:var(--mute)}
+.w{max-width:760px;margin:0 auto;padding:0 16px}section{padding:26px 0;border-top:1px solid var(--line)}section:first-child{border-top:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.sp{justify-content:space-between}
+.g2,.g3,.g4{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(min-width:600px){.g4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.m{color:var(--mute);font-size:15px}.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.scale{display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:6px}.scale button{padding:0;border-radius:10px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}td,th{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}th{font-weight:600;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.hero{background:var(--blue);color:#fff;position:relative;overflow:hidden}
+.hero svg{position:absolute;right:-84px;top:58px;height:100%;opacity:.38;pointer-events:none}
+.hero .row{position:relative;z-index:1}@media(min-width:700px){.hero svg{right:calc(50% - 372px);height:150%}}
+.hero .w{position:relative;padding-top:10px;padding-bottom:22px}
+.hero button{background:#ffffff26;color:#fff}.hero h1{font-size:clamp(46px,14vw,76px);line-height:.92;margin:16px 0 8px;max-width:9em}
+.hero .n{display:flex;gap:12px;align-items:center;margin-top:16px}.hero .big{font-size:84px;line-height:.8}.hero p{margin:0;max-width:44ch}
+.hero .date{font-weight:700;text-align:center;flex:1}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);z-index:5}
+nav div{display:grid;grid-template-columns:repeat(5,1fr);max-width:760px;margin:auto}
+nav button{background:none!important;border-radius:0;padding:12px 2px;font-size:15px;color:var(--mute);min-height:60px;border-top:3px solid transparent}
+nav button[aria-current=page]{color:var(--ink);border-top-color:var(--blue);font-weight:700}
+details.x{border-bottom:1px solid var(--line)}details.x:first-of-type{border-top:1px solid var(--line)}
+details.x>summary{list-style:none;display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;padding:13px 0;cursor:pointer;min-height:56px}
+summary::-webkit-details-marker{display:none}
+.tick{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:16px;line-height:1}.tick.y{background:var(--blue);border-color:var(--blue);color:#fff}
+.x summary b{display:block;line-height:1.25}.x .d{font-family:"Sofia Sans Extra Condensed";font-weight:800;font-size:25px;white-space:nowrap}
+.in{padding:0 0 18px 40px}@media(max-width:480px){.in{padding-left:0}}
+.set{display:grid;grid-template-columns:22px 1fr 1fr 52px;gap:8px;align-items:center;margin-bottom:8px}.set button{padding:0;border-radius:10px}
+.sug{background:var(--soft);border-radius:10px;padding:10px 12px;margin:0 0 12px}
+.bar{display:grid;grid-template-columns:92px 1fr 44px;gap:10px;align-items:center;margin:7px 0;font-size:16px}.bar i{display:block;height:14px;background:var(--blue);border-radius:3px;min-width:2px}.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.water{height:16px;background:var(--soft);border-radius:8px;overflow:hidden;margin:10px 0}.water i{display:block;height:100%;background:var(--blue)}
+.wk{display:grid;grid-template-columns:repeat(12,1fr);gap:4px}.wk span{height:44px;background:var(--soft);display:grid;place-items:center;font-weight:700;border-radius:4px}.wk .l{height:28px;align-self:end}.wk .now{background:var(--blue);color:#fff}
+.dl{width:100%;display:grid;grid-template-columns:76px 1fr auto;gap:10px;text-align:left;border-radius:0;background:none;border-bottom:1px solid var(--line);padding:11px 0;align-items:center;font-weight:400}.dl b{display:block}.dl.mt{background:var(--blue);color:#fff;padding-inline:10px;margin-inline:-10px;width:calc(100% + 20px);border-radius:8px}.dl.mt .m{color:#fff}
+h3.sl{margin:22px 0 6px}.fd .big{font-size:38px}ul{padding-left:20px;margin:0 0 12px}li{margin-bottom:6px}.ml td{text-align:left;padding:11px 0;font-size:16px}
+ol.pr{padding:0;margin:0;list-style:none;counter-reset:a}ol.pr li{counter-increment:a;display:grid;grid-template-columns:44px 1fr;padding:12px 0;border-bottom:1px solid var(--line)}ol.pr li::before{content:counter(a);font:800 44px/1 "Sofia Sans Extra Condensed"}
+svg.ch{width:100%;height:150px;display:block}svg.ch text{fill:var(--mute);font-size:13px}
+</style>
+<main id="app"><div class="hero"><div class="w"><h1>Днес</h1><p>Зареждам програмата…</p></div></div></main>
+<nav aria-label="Раздели"><div id="nav"></div></nav>
+<script>window.SITE=1;navigator.storage?.persist?.();if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script><script src="plan.js"></script><script src="app.js"></script>
+</body></html>
